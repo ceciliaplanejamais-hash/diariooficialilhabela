@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planeja+ | Jovens lideranças e participação popular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F8F7;--surface:#fff;--ink:#16302F;--muted:#46605E;--primary:#1B3A3C;--on-primary:#fff;--accent:#84BA48;--green:#2E7A2E;--coral:#187A6E;--line:#D6E0DD;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1F20;--surface:#172B2C;--ink:#EAF3F1;--muted:#A5BDBA;--primary:#6CC7B4;--on-primary:#0F1F20;--green:#8FD27A;--coral:#5BD1BF;--line:#2A4443}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1F20;--surface:#172B2C;--ink:#EAF3F1;--muted:#A5BDBA;--primary:#6CC7B4;--on-primary:#0F1F20;--green:#8FD27A;--coral:#5BD1BF;--line:#2A4443}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Nunito,'Nunito Sans',system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1080px;margin:0 auto}
+.logo{font:900 1.5rem Nunito,sans-serif;text-decoration:none;color:var(--primary)}
+.logo b{color:var(--coral)}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 56px}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.25fr 1fr}}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:900;letter-spacing:-.02em}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--primary)}
+.btn.main{background:var(--primary);color:var(--on-primary)}
+.btn.alt{color:var(--primary)}
+.tiles{width:min(320px,70vw);aspect-ratio:1;margin:0 auto;display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:6px}
+.tiles i{border-radius:6px;animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tiles i{animation:none}html{scroll-behavior:auto}}
+section{padding:56px 0}
+section h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:10px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 28px}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.ev{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.ev[hidden]{display:none}
+.date{text-align:center;border-radius:14px;padding:8px 0;background:var(--accent);color:#16302F;font:800 1.7rem/1 Nunito,sans-serif}
+.date small{display:block;font:700 .8rem 'Nunito Sans',sans-serif;margin-top:2px}
+.ev h3{font-size:1.2rem;margin-bottom:4px}
+.ev p{margin:0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:6px}
+.t-ass{color:var(--primary)}.t-aud{color:var(--coral)}.t-con{color:var(--green)}
+.grid{display:grid;gap:28px}
+@media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;font:700 1rem Nunito,sans-serif;padding:10px;border:0;border-bottom:4px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.tabpanel{min-height:96px}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.post{border-left:6px solid var(--green);padding:2px 0 2px 16px}
+.post time{font-size:.85rem;color:var(--muted)}
+.post h3{font-size:1.25rem;margin:4px 0 6px}
+.post p{margin:0;color:var(--muted)}
+.edu{display:flex;gap:14px;align-items:flex-start}
+.av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 1.4rem Nunito,sans-serif;color:#16302F}
+.edu h3{font-size:1.15rem}
+.edu p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.formbox{display:grid;gap:14px;max-width:560px}
+.formbox label{font-weight:500;display:grid;gap:6px}
+.formbox input,.formbox select,.formbox textarea{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.formbox button{justify-self:start;font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer;background:var(--primary);color:var(--on-primary);border:0;border-radius:999px;padding:13px 24px}
+#ok{font-weight:700;color:var(--green)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.head a{font-weight:700;color:var(--primary);text-decoration:none}
+.dic{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.card{scroll-snap-align:start;background:var(--primary);color:var(--on-primary);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:430px}
+.card .brand{display:flex;justify-content:space-between;font:800 1.05rem Nunito,sans-serif}
+.card .brand small{font:500 .8rem 'Nunito Sans',sans-serif;opacity:.8}
+.card .lab{align-self:flex-start;background:var(--accent);color:#16302F;font:700 .78rem 'Nunito Sans',sans-serif;padding:3px 12px;border-radius:999px}
+.card h3{font-size:1.6rem}
+.card svg{width:100%;height:auto;border-radius:16px;background:color-mix(in srgb,var(--on-primary) 14%,transparent)}
+.card .def{border-left:3px solid var(--accent);padding-left:12px;font-size:.95rem;line-height:1.45;margin:0;flex:1}
+.prog{height:4px;border-radius:2px;background:color-mix(in srgb,var(--on-primary) 25%,transparent);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.prog.go i{width:100%;transition:width var(--d,8s) linear}
+.card .foot{display:flex;align-items:center;gap:10px;font-size:.78rem;opacity:.9}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:#16302F;font-size:.9rem;cursor:pointer}
+.sv .a{fill:#84BA48}.sv .g{fill:#42B4A2}.sv .c{fill:#5AAE66}.sv .w{fill:var(--on-primary)}.sv .l{fill:none;stroke:var(--on-primary);stroke-width:2}
+.sv text{font:700 9px 'Nunito Sans',sans-serif;fill:var(--on-primary)}
+.chipz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chipz button{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chipz button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.flab{font-weight:700;margin:18px 0 8px;font-size:.95rem;color:var(--muted)}
+.doc{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.doc time{font-weight:700;color:var(--muted);font-size:.9rem}
+.doc p{margin:0;font-weight:500;line-height:1.35}
+.doc small{display:block;color:var(--green);font-weight:700;margin-top:2px}
+.doc a.dl{font-weight:700;color:var(--primary);text-decoration:none;border:1.5px solid var(--primary);padding:6px 16px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+@media(max-width:600px){.doc{grid-template-columns:1fr auto}.doc time{grid-column:1/-1}}
+.rima{margin-top:40px;padding:24px;border-radius:24px;background:var(--bg);border:1px solid var(--line)}
+.rima h3{font-size:1.5rem}
+.rima details{border-top:1px solid var(--line);padding:12px 0}
+.rima summary{cursor:pointer;font-weight:700}
+.rima details a{display:block;padding:4px 0 4px 12px;margin-top:8px;text-decoration:none;color:var(--primary);font-weight:500;border-left:3px solid var(--green)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:#F6F8F7}}
+:root[data-theme="dark"] .logo{background:#F6F8F7}
+.logo{border-radius:10px;padding:2px 8px;display:block}.logo img{display:block;height:54px;width:auto}
+footer{background:var(--primary);color:var(--on-primary);padding:36px 0 40px;font-size:.95rem}
+footer a{color:inherit}
+.lo{--rp:#429C3C;--oth:#D3DDD9}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lo{--rp:#84BA48;--oth:#2F4A49}}
+:root[data-theme="dark"] .lo{--rp:#84BA48;--oth:#2F4A49}
+.lo-kpis{display:grid;gap:12px}
+.lo-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.lo-k small{display:block;color:var(--muted);font-size:.8rem;font-weight:700}
+.lo-k b{display:block;font:900 1.9rem/1.15 Nunito,sans-serif;color:var(--green)}
+.lo-k span{color:var(--muted);font-size:.85rem}
+.lo-h{font-size:1.3rem;margin:40px 0 4px}
+.lo-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lo-area{cursor:pointer;text-align:left;font:inherit;color:inherit;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px}
+.lo-area[aria-pressed=true]{border-color:var(--rp);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+.lo-area h4{margin:0 0 4px;font:800 1.05rem Nunito,sans-serif}
+.lo-area .v{font:900 1.35rem Nunito,sans-serif;color:var(--green)}
+.lo-area .m{color:var(--muted);font-size:.85rem}
+.lo-bar{display:flex;height:12px;border-radius:7px;overflow:hidden;background:var(--oth);margin:8px 0 4px}
+.lo-bar i{display:block;background:var(--rp)}
+.lo-row{display:grid;grid-template-columns:minmax(120px,34%) 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.lo-row:last-child{border:0}.lo-row .lo-bar{margin:0}
+.lo-row .x{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;font-size:.85rem}
+.lo-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.lo-two h3{font-size:1.15rem;margin:0 0 2px}
+.lo-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:10px 0}
+.lo-lg s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;text-decoration:none}
+.lo-ins{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:5px solid var(--rp);border-radius:12px;padding:12px 14px;margin:14px 0}
+@media(max-width:560px){.lo-row{grid-template-columns:1fr auto}.lo-row .lo-bar{grid-column:1/-1;order:3}}
+.dof{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.dof h3{font-size:1.4rem}
+.dof .meta{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.dof .res{border-left:5px solid var(--accent);padding-left:14px;margin:16px 0}
+.dof .res p,.dof .res ul{margin:6px 0 0}
+.dof .res li{margin-bottom:6px}
+.dgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:22px}
+.dgl div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.95rem}
+.dgl b{display:block;font:800 1.05rem Nunito,sans-serif;margin-bottom:2px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:6px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--primary);border-radius:18px;padding:18px}
+.dcard.dc-aut{border-top-color:var(--coral)}.dcard.dc-ext{border-top-color:var(--green)}
+.dcard h3{font-size:1.15rem;margin:8px 0 10px}
+.dcard dl{margin:0}.dcard dt{font-size:.8rem;font-weight:700;color:var(--muted);margin-top:8px}.dcard dd{margin:0;font-weight:600}
+.dcard .dsimple{margin:12px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 22%,var(--surface));font-size:.95rem}
+.dcard a.dl{font-weight:700;color:var(--primary)}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="logo" href="#inicio" aria-label="Planeja+, início"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUwAAAB4CAMAAACuLDtiAAAAwFBMVEX7+vn6+vn6+fn6+fj6+ff5+fj5+Pj5+Pf5+Pb4+Pb49/b39/b39vX29vX19fT09PPy8vHw8PDt7u3o6+jl5ubg5OHe4eHa3d3X2tvT19jN2dDL0NDEysvAxsezyrS4v8GNxHWFvUtyxKawuLqpsbOeqaqUn6KMmJuDkJNcs2ZNqV1IoD9HoD9HoD5DtqV5h4txgIVoeH1gcXZcbXJUZmtIXGI4TlQySU8rQ0koQEclPkQjO0IhOkEgOUAgOD8fOD+XayU5AAAZ/0lEQVR42u2dCXejuNKwcfQRBjCb2CMIucOm7p65AgPeMJ3//68+yUti8BIn9mRy35Pq46RjFsuPS6WqUknmuG/5lm/5lm/5FipjwzShxn+DuFqAHpGqaeoidaRvGteJ5Bfz1TOVrp3GxjePa0QImu55J3MCwTeSD8sITV9ZPnfLTP1m8mFRy9XznnSzQPzqJl4Q90T4Sj0pmj/3pJvAK1Ud8ALPi6KiGRDq/8BbdeKe2F+HpVy2fZjPM/8qtRFNF4WPTP58omKepSnIggRksH7cydzL/3lZOH1Rsuz2ZBF9nS5j7lvMtSyTa7TJfPrRk8czRkPLytNSkDwJHE0CR2DuN3cRfh2Y/mLA8rnLhCtu+PDjcpj6ZHVG2nY5n1LfN4DCWZhfSDP95QHM/JYwn87CfH5TfreLKtR7+vl1YbrzYfPbT9TM54tkWSXG/wJMDjZDm7mIRl9IM9eyWhIbfH2byXF4OJpPXe6LaSZTziaUvr5mcu50oAVY476aZrJmTQPl68OU817bVo0NbqqZ8m1g0h4T8F8eJmeV7e+9aDIUuJvCVG4Fs6vtL28zOQCLF1+za8Ixd1uY6q1gPi+J9uVhcjyM60Xbdat2mnvXZof/KZu5ycHwX72bsxDZDHNCcOoqV+cl/rluTj1gIv0PwFynHOSbpN6ucY1oBLmV1XHVnDrgfwLmzTytXh9/+vOcbzCE2URhFIb0EcVZ0SwOibap+tVt5k1Ff3x6enx8jJHvWlDTztqNIcxKF7YiypoV5NMhzk2u9Q3NFMbQcj3PtfYyTmBfDp95OY8fG5trdflcw4GkQMvxEUKeYxrKXn4agOM33ktRqtB2fXqdJu43b7TNBYNN6lvTWI8e8boiyoosy4qq66ap0Sv+oIf+EEWB311zEub+0buxX7cH/fwNmLxqBLiezubz2XSSerp0x9qqe57ve/QHe7jM9xu7mz/8zcNcv6UxRPn22irzT/AEogb9hNTT+Xy5XMznTYUjF6obh1JwfHo/KrufBhhca0dFQ19hPmuK2NaEjTtFW2JRdDI0XRcFj8Hj459/hvoIKKbpuB56eKQaylKbTyYnPDyttTVErmtC9f9dCJPl1OtuMJ7752HKPm6We6dXMfOmhHC+J1MLcHdms//UPBdZajetX7M+v+d1Ao8mgOOimfe7zGre4IBpDadO5n3pe+1GWE5f9aOdFgE7rGJ6IhE4+PjffXngjccfP37+/PWTPpj8/ffPR975z548PdmXwwTRYpiEAedsJszm7T7+brUoXZ4bZ+3+B8LMuF7v8+hKjZNQ3a5+94bDiQsOfPK4aVfdQZ6waxdVQFuv1f0Pf+7v3eHeLRarfvNmmQk4SFVmVUrcQ4/lfx959HON8K+//t7Kr8c/Hv7Tk0f+YpicUQ1GoPj+tGYK3mQxfJ9dWyPF2J8z7GZUMzmh6ClXA4WoWR2kUmu/Hw5qYbVYnfLbZljjzOnALFmvMOWoWR40b1FYgjdj4Z0GhjCVh19/9+U6mHI+cJ5S4SRM0Rua2G1Q51v7acYNTC7vnTtD4fwIpVW974wAmM67M25wbXDubBABv8Z/ajQ9dnFbmqz7dY1+oJmifwiTH8IEl8MUksFbzKRTMIFdHX+nXRXODmH2b7LMm6Ma1+bjPZZkfnZOoFS5sG+WVuVLyMJH0xNBcs6MUNdAzu/D/FO0fw5hPvzx2If5wL0DZtwOplSkUzbTIO2pDtjT2C3MoAemW55QuRnaNWVk4EV3NkmIRS7tt6HFLzkzqz518aJhlpoaBG8AU7YOYYrXwEwGMLNTMEFyUm267vkQpju9LI1aaC9TqedZ0ogCcIMPdJntUh0aWZ5v3tQG9gCmBn/8uiVMOe8GNlM80c3Nurs0XbKGCZvLTm+s7ceKhiav61ar/cF5GdPBvG8slvF2ABOC+RvNm7kA/tmHqWs//urD/I99DcyD0Tw5MQCBePH8LpjqhUmWebAx8bD6PXATZnVZ1NPlC765B8xZH9li52aOT9qgl6t9YPRh/tdUn4bd3NGf+jDdd/iZQ0TzEByHadSrfwZmm4ONFVkOfITE0QDQrPjFIDcmj4ZucbCBCZzpW/1mjnh9CFN5GnTzn6Y4gHm50w6cZhgBeccTHQKa/z6g1u+Ffaf9GMzfxy5Y1etZZmPS9Sd3nE2wCSS4cyKIIg6Iv8CU08OPetC8eSTIA5iWONTMH3AI07wQpmBEB7F5Yx8PJ5VseGbbkCxN88mBrTqlmd28zNMUN2137HR/OkhTv3jzwrbyjdrH8XCmdwfzwKB3ixqnaUrql0FtEQtqP5z8r609DjTzhzaEaZ2GCcdbUVTNCItDEKVxHKYxWQ0ai60x4IBgBEMH8hTMeazeAyBbw0K2JYsIQf/Daou9GVxjsgl2PKBWg9fa2UxvOkzYxFAETK3TnZVdJII2gPkgpkOY+vhizZzm2VZyPGmOjCirVD4O0xzYgyXeKbngN90lMNtUO25aWgZE7ZvkebDvcWSbYMcE9mD82WnmKBy4bTMWFW/ionh7zTIVhQFMVxxq5pNi9GE+GSdhdu2rHDV3UxsctZnAH7yNyesndh/OLrCZXb0rPx8ONW0sUsLzo/7SXmCxwpoYDYfsLcz7gbe8yl4CIzDezrRTl3Rk/TnQzA3MXxv5+fOHA/ownx74D88BLfGJOSA+7ANYxMK+e9W9rZktfnl/9nSgshInDO4/TRP2jwr7tbaUy0jQy+fjMKW+t9xN97JRYGuNVxPISlvdh4cgiOJNQhNAlsfMElbs+vDwYJsCxz+ss5nszwfXNvmPz05OETgOU0z6ijn19vPFfXt3AmYqnfBtW2papGEg1vZkPbxDcBhUbW2mUgwi9v0yNGM7OK0yU+EBYFl3QRB1nS3KGvG6YciyKIos0w5ZyhRsSs/B1fPm295xCFPKBoO+uf8y/ezDCZjRiy4P3nqbjblx3r7ZNgHEyxMwh6+V78/Ygp0LsKizwDWk/YVtIx6atv3w8LhOtT89wXfMAb0RJpfwVEWHnB0Z9F/Em70Nc/maEh+TA5gKfgvm1Adj0p3o5rAehHG94oQXre9W7WJapHtVG/BxnWT/+WuTav/1+MeNYHaNz5+COcb9U4te7Zk9vRamWrRvfdAG5xymTnYwm1O9YN1xlv1k9h7Mh59sBPr19y5Ev1FJ4XNb+9LJKrjzMK0bwHwjWJ2FQDliCi6DuTiVT+YGqfa/blMe07WVd3+6PnOc/9OaeR5mRzQ6/Bw6c1ubOYQZ95j0Te05mL9uArOb5fBcGfZwAKp6ltqfX20zB0mf1Xw+X2xkzv5RN0NMjwQZW80cTLO1aa/Msp9Q7sMcZIefrq+CWy0KTwXcmTLsg9F836nmouXbTvt5mMPRvA78V0G+78nCMcXcwRy81orsdxyJ9FcI1uCkZv59pWZ27bwhYX/xyqFmDhPyr5MNLNzDqws0MzgHc+hnNtagcOMOHjUEW5iDO672Ow4YRMJdLd2mm6/aZU8Wi1mDA0MaLFg4hAmCfh9bpnstMpvna7v5MAKaD+ub5PgwBfhqM8VsEIOhV+UQ0CDabZTbwGyyLEvT3SOJo8AxjpSoHEl0DDtZ8xoCgXR+NUzgzH73PaF+5pUPjs8obTVz6M53BXydphtkqc5p5ru6eWVIeyIKAn+02udIcni4AKctd7P/ajTrnq+1mYMCEGZH9gMV0T8+UfySNQoGWaM2230YMB/Mi3Y1fyOY+kWFdkc0Ux+arGUVmYo8Vt2DUrqPaCYHskEqqXJezgdq1Jzw6dcweR0Npya7eYE02jwdHeRsu1o8M5p/Ckw5aZ8Pc9l5vl8ndcUANMy0sySPrwng7g4ImpPNTk6Jh+LYjIrZIevVrMI5rmarw0BvfEYzlc+ACdzZhTO9H9NMTisH919NcWCZlhXi5nSouQhhXM/flxr792FyatleDNP+gGYe7HHAKuym0+lsuTrzKbakXnbP74NZC/+mzVy7KWCQTz83qep9BKZRdEdqMbrzqLpl9/v5nTCbg3Dyr22q/dcPF3yKZnKwvHTivN1UmL6vm3O811ygY+3y+UrpZnt7R8Anti5gUyr88OCZIvc5MEEwu6zW6Hm19ujfq5ncOJ6/SXNVNR/AN5gL3Fc/BeoGHfZZZh28sdb6ljBZYdWpfl30jqyw+gHNpFckszdZutX7YU77c1TLh49tIndDm8nKJ0909JZ4vfiomxgfgjnSkvMuQ1s72rthdvO479YN8vCfDHNXOSxYxZGiv64tnX5BRVebH+nm7EhYt91pY4ctoFbvZpkb/fhov77234O5Lu09WDm0LE2+Hx9tEnTv18z1skg8O45ztWwi6gS+F+ZqnumgP9/REuUrwKR2MxqoTjfN4IiTe/nXbr3Vw0c0k40IPp4eeJa/u2WdWmsf4TzM34O627aO1OHE/mrysc0TtGLWk/Ky28TNdE+avVKVkWAk9WznJ1OvGrssfycE0/2XadhionH/tV92BuA4CfePpD0bxstmXE7ny5dVLt2SZVyN9Wq4e7c543POp01dT+e7D7adN6kprOtrZnvtm34Q5r3l9cS+bN8Aw+6J3l+IB1GSF1VdV0UWucoa0Z3m7r+My1rL272XdvW7l1v0W+UO9wwDou6gOCPFZFJNJkWeIFtbL/gDSnwqtFwtGpIEjgmhE6S4rOqqJGlgbdYjAuix9rnu5uFct3vCjQVIiqHpqiL+g1vuAUFWVCavryJY2XFPtFtOy8hS7l90WzV0TZWFEfctp/C6x9MDXdtkvvbN5z3CB8cTxMsms8Tv/V3fJWo8bY/PUdvaN8p3+iXx8bV8dfCN8v16OTuRHBa+4bxTpHj6fG5C7VsuFxHNVt8wbyOCe3JB1zfMd8rIrLrTE2qfCHO9vcpmF5TtBip3618AvAR3o5cfB+/i8A7c9v/bH2D37Ovh3YWjU3d9t8hnSrQ/UzPNHKe2hfNYB1ZKciRzWkhIChHOwzEHbCRwZiyxDUs0TkDrLR7kCFKDj9A9B8N7jocJzryQ5IEs+jnJLMnFeaR5GMe6i3Fuq4g9C2OgIkxSUwwQvW9s0TtCToytG7gtAJ3JGH8mTLsJk9wnAUVKEhSSCKZ54AcwxmEZCBomMuc0vsA7tX2nkIJlNNQyBpxZpaIUVxBYJPEDL8vDAgUk8uPSRyQgQTgJcBSUCBkxCf3Qsoma4ACl2EzrQOSJC2AVSzJ2r4cJ3DPT5p8K02kcH/vETPMsZ7pXo9oSRElJMpvEglsVLn0O6xpuPMEihU/7vllOoBiVmQTLIlYStvx8nNHPgtHn7pM8wFYWh4WdJEFhQbPx74Wx4BCrpOCUPE5z4snElcKigONbwByfXTrwmTbTmZIi8Ouy8EgocgDWSalocYqSakJMgS1X0oOM+B7JkJIma3IWwYmOo3wcEVSaGVsMLmdVlds1y/h6JKjppWFTFXZQF6nfmEKUhg7xWH0pSHAaB6VLXFggEio3gMn7/chnME3+mTDtxtYED6PCzzKVNqwKK6igLE2yqIBGkee1GyZxnoVJZNd5zpauuNgp4szFOiFZhZJkDTNJqeohwAlxHuQBhVlEpYMI1Cyq0n6SO8QuHVZfnKSxGuHSQ3VWEP0GMOGgamY6/RdtJgTAxVpc+EUIKSUjyywzTpPUoHYQO3Yax7FZljBOYmw7ecRxCGtZ7UFi06MUahmZppUlME8j4sGgQijXUhwVRkztqGPT8cmBAYWppsQ2IwLTmBqRxsti28EODmxLvs5i9leYdtOg/PdGc2zQjpsIMPX9HONIZqMzzr0glGCWUVVz4sDno1BCcUJ7sZ+OOT+WvUTTUhQKIzOFbpZnHj3Byswwz3N/7MaiSU2jAvOY0DtqEcYYmSmvxzjPHTkMBCDFbgrpeE4HJJyZV1rM3kzdItWKfw0mYNUAgCqHPOYUfZ1fudd0BUjUHVLYpnNAkQVOFDhhzPYdEBTaVSUOsKPy+ijPSZoKZGpvVQBUeiUHxvQtKtT/GSuapikc0HR6iFVYarq8vpzeR2B7JwrSWNPU6zp6f1FMW+hSf5Xad6LjHZL0SkUam7vH3Xc4+cEsZm/nA7YwmO8vhl6g72zmpVaqt8fcc21xQ5i9TQr/6XwLNWvUGKrMuDGnjdk8aseojVR1bQyAAoCo6dp23ppN7/HKdrPYMfs9XpfY0dPoBfRSeW0FhfE9tZjCzj4q69vLbFKV7fxBT+DH9J636H6gt+pkGdHW8P1uvikF/aTRvKTjqQUyGk+zdIWDDWAVdPQFNJDGuammphoRTJJ1+aeBLRq80cE5ZyF1yE7ImKMOnEQCbg7vpCSiUXqqZwansSMh2wjDzzV2+yA1OCGNMjzJU5uO4iS4wRdsCvu7Lm2KbgaaObM/D6bTWDAtIQkU5u5JSYMADcMD4k7CsZHnBrHC0pFprMgG37CJBFhEupGwVTRJCoukYKUZGp5AHk1zqOZJko1FjcCRU2eAyyqTk/LGKAJJjptUAySU3NrUM2Kqfulc/zbFdK9OZ7VOHQi90ZxtPfiZMIFBgiLx2IuOSZyNnTpIcMJ2cqGOOXEJVVkBFdS1UXCCNRoYjQAsEYWZ+2VUsFV9XoXjMSqyFFKY2Lc0YoI0LUwBlxGwi8aktzdoUJ6o9ENxatMsrHtOTpPrN1KX9uPyNmUlSVLRr9f8xK+dtBsTKGlUlNhl696wV1g0XM+djOXdVOwSr2ArzbyJTo194RZ+wr4RRiE0EkomNEZnminQ2LMyETFxipOkJpFWmNYE5aFG4tLCae2U9PZxYhfxBqZVqKyHptf3c2l/rW8br+uRe4VbLeY+VTNFq/RJwPaS1kmJJzHt5sJ9hCHPWwQSJ09lXoywQG3AJC9zNDHvBavyWDeXgUYQD4yC4AYhIlmkpt1ckyjMuMKEGIWX49KZ+EWgynHMjgcMJix9kR/n0fVDkFwcaGZ/n4BFzH2mZkYxoSFYGoXayJ9AzS995mAYOA+iItaJ7RRpkBCHtrJyRKd00zwMMVMqluJQizQMolwVgozCBPYkSUgUuoWFXcksg8K268AoEDsrjgXeb9aaKYVlHGT4Bt9J3IO53hJmsBnc9DO/EhPGceRpgL7VCHI2GnFqaEXUjt8ZQZr4moQU0YrS2KbmzYwkboxMdgCxuNN1R5zELgxcwOnIpN6x6PpuHMcZ1ulQLfkeVUikichkZ7n0LNGzOSPS7sZukobwBt8+3uvm3Sy1Xjcj29abfmaJEfvqVAqGFwRhxK3nasB29oeXmGPInhGkTbne9gcvbsvw1n8Lm7Wqo838Dv0lSG5uA/5lcoj9vqdnbU6/Wz/D3dF73qL5Un9B5bJp+mXgHf5fDyaB9DJZd8F83lVzasIbG6Au4/8rRYPA9d/syRBd5R8B//xalsb+P8LyzszfDOWULLrKcx/Bs/sct4n8me9YQ8jVOGArHPDo/9i3mPjQFoDhIUfydAchAwBTU9kBZLrQpS6SrYztALHxA1jIt0QA6TGdGzn0UnAPUWgrvGWCOzO02FWObQDZRj59GYsOB7KDTBaBIt/QPMPXbMNmTbDpkzJ9Yd1HNABUHWrBdd97c/gQ0uW5RZDmp6aMrGZSxxIsHU4sJ3WCJ9OqRFiz8ISUTu3ieoJVMQ9NPJnVZTShXiawMIwqUhaWwIGsnlSxGjYlvQFgJ+sWmRR1pGWJwNHIs6ybSUoCLa6KIgRSjgQeVSSlnwiuK0I9WjDOUV5NEpDFLO2v2qQkBQReaQCdeqruBW/gtGr2V2l8hp9puViPq0SQiI1qqBfe2MZWERuCAWsPR2aBrJroEqyR4lY2jqQ0dQtX0uMScnwaaTRuD/FYZtvThdaEBqaq4BCUJRKFaaoRmyYOA7bYSQHWpDDkLJI0NjkcmJOIxrIKRlngF1q+hglxbABDFNI6EpzaUt82qPenVXNVf65i0ggozjJIIgKlIsnJWC1cYGOfUEcSGBRmlpR2ktIIXK8RsCuIcrPw0lRhs8KIwQRCkEdlhCQKM0smYWWynT/zLUwxxoqCgzxkI5GSZiUSgiqx2AZdaVIhqpkqRjmNNtUNTIuss3sGCYlqYKrSF/StU3VGv6efnRd2miQy/TIoQ7lIS5+GNO4dhbnefIxpJo5ds4xyrDCYTgXNIs70lMZtd0a1hRlSmHEgUph57Hnsi6zAK8yIwQzz9U7rVkU/OEnyssK8G+dZ7FqNDTSqmUlQRBuYNlmPGFERlJZohCR627EXvBNbncxThftsmCZQMpJhYhA7wYZWuCOHdvNAUzUGMxSFoMzy0mIw3QlUsgpJfmGpWjAx193cZOGlpjKYAQCwjDTFZN1cU80tTGoHcqiocljQG0FdNUsXjDNEjWqFNLPws8DIsjxRVdrNCdJVzShwVqSGrqH0Ap9bDI/VsnfzTP1klpxdQ84pTWASj1gQJxqNwi3M6q7yzKQDUCjIWQCUJNIr2s0ndGiYWNw4KSh9nw5AaZGT1AjrPEcMJlVKemVWJHpW5rlfQCHKlTEOjJTQPzNfELOYGhMCR3LmA06OypxgIytw4eUlzlys+eyFETYkuwowLsJLOqqI6oPlf6tZanw2S05zVc5wqFpZ0FEAdARH41T7HugosCVXt+EIOGxtoc15Oqc5MvWi6KAgMNdo3XN93xLuoO8zd8dmzQcGdY0EYPq+D50xgDYA1DVaX0D9Lw7aBvW2mFPFTr53Qhrm275PfQR6gW7zwPBDx7QAJ7nQRs5lbiLvkMFuP4s6kv6FiTSwfYw2sTN3ty3L5O/Z3rvc3a4Ic70NADu2Pg6E+200uCnO5Ldh+Cba3z21u/f6gk3IP6Kx/Sb2394HbG9CL+A3NZ7b3XzZxr+X8uANRKa79a9du6gTS+a+5cM6oflpUTVNU1dFHkLpm8iVPBXDNE1oqPw3i2/5lm/5li8t/x/lKWu3N4o+3AAAAABJRU5ErkJggg==" alt="Planeja+: programa macrorregional de apoio ao planejamento participativo de políticas públicas" width="332" height="120"></a>
+<nav aria-label="Principal"><a href="#aprender">Aprender</a><a href="#agenda">Agenda</a><a href="#orcamento">Orçamento</a><a href="#diario">Diário Oficial</a><a href="#ambiente">Meio ambiente</a><a href="#educadores">Educadores</a><a href="#participe">Participe</a></nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Planejar a cidade é coisa de quem vive nela.</h1>
+<p class="lead">O Planeja+ forma jovens lideranças e abre espaço para a participação popular qualificada, para que o dinheiro público seja decidido com transparência e deixe um legado de cidadania para as próximas gerações.</p>
+<div class="btns"><a class="btn main" href="#agenda">Ver próximos encontros</a><a class="btn alt" href="#orcamento">Entender o orçamento</a></div>
+</div>
+<div class="tiles" role="img" aria-label="Sinal de mais formado por quadrados verdes, símbolo da participação"></div>
+</div></div>
+
+<section id="aprender"><div class="wrap">
+<div class="head"><div><h2>Comece por aqui</h2><p class="sub" style="margin-bottom:0">Entenda o poder público a partir da sua vida, um minuto de cada vez.</p></div><a href="#aprender">Ver todos</a></div>
+<div class="dic" style="margin-top:24px">
+<article class="card"><div class="brand"><span>Planeja<span style="color:var(--accent)">+</span></span><small>1/4</small></div><span class="lab">Dicionário do Planeja+</span><h3>Audiência pública</h3>
+<svg class="sv" viewBox="0 0 200 100" role="img" aria-label="Prédio público e pessoas falando"><path class="w" d="M15 40 L55 20 L95 40Z"/><rect class="w" x="22" y="44" width="8" height="32"/><rect class="w" x="40" y="44" width="8" height="32"/><rect class="w" x="58" y="44" width="8" height="32"/><rect class="w" x="76" y="44" width="8" height="32"/><rect class="w" x="12" y="78" width="86" height="6"/><rect class="l" x="112" y="14" width="22" height="14" rx="5"/><rect class="l" x="146" y="10" width="22" height="14" rx="5"/><circle class="a" cx="122" cy="52" r="8"/><rect class="a" x="113" y="62" width="18" height="22" rx="8"/><circle class="g" cx="150" cy="52" r="8"/><rect class="g" x="141" y="62" width="18" height="22" rx="8"/><circle class="c" cx="178" cy="52" r="8"/><rect class="c" x="169" y="62" width="18" height="22" rx="8"/></svg>
+<p class="def">Reunião organizada pelo governo para ouvir a população sobre um assunto importante que afeta a vida de todos.</p><div class="prog"><i></i></div><div class="foot"><button class="play" aria-label="Ouvir explicação">▶</button><span>Voz do navegador · texto do dicionário do Planeja+</span></div></article>
+<article class="card"><div class="brand"><span>Planeja<span style="color:var(--accent)">+</span></span><small>2/4</small></div><span class="lab">Dicionário do Planeja+</span><h3>Conselho municipal</h3>
+<svg class="sv" viewBox="0 0 200 100" role="img" aria-label="Pessoas em uma mesa de conselho"><rect class="w" x="14" y="72" width="110" height="12" rx="6"/><circle class="a" cx="30" cy="52" r="8"/><rect class="a" x="21" y="60" width="18" height="14" rx="7"/><circle class="g" cx="58" cy="52" r="8"/><rect class="g" x="49" y="60" width="18" height="14" rx="7"/><circle class="c" cx="86" cy="52" r="8"/><rect class="c" x="77" y="60" width="18" height="14" rx="7"/><circle class="a" cx="112" cy="52" r="8"/><rect class="a" x="103" y="60" width="18" height="14" rx="7"/><rect class="l" x="140" y="16" width="50" height="26" rx="6"/><text x="148" y="33">Saúde</text><rect class="l" x="140" y="52" width="50" height="26" rx="6"/><text x="145" y="69">Educação</text></svg>
+<p class="def">Grupos de pessoas que ajudam a decidir e fiscalizar temas importantes da cidade, como saúde e educação.</p><div class="prog"><i></i></div><div class="foot"><button class="play" aria-label="Ouvir explicação">▶</button><span>Voz do navegador · texto do dicionário do Planeja+</span></div></article>
+<article class="card"><div class="brand"><span>Planeja<span style="color:var(--accent)">+</span></span><small>3/4</small></div><span class="lab">Dicionário do Planeja+</span><h3>Orçamento participativo</h3>
+<svg class="sv" viewBox="0 0 200 100" role="img" aria-label="Moedas e pessoas escolhendo prioridades"><circle class="a" cx="50" cy="50" r="24"/><text x="43" y="55" style="fill:#16302F;font-size:16px">R$</text><rect class="l" x="96" y="24" width="84" height="10" rx="5"/><rect class="g" x="96" y="24" width="56" height="10" rx="5"/><rect class="l" x="96" y="46" width="84" height="10" rx="5"/><rect class="c" x="96" y="46" width="36" height="10" rx="5"/><circle class="w" cx="130" cy="76" r="6"/><circle class="w" cx="150" cy="76" r="6"/><circle class="w" cx="170" cy="76" r="6"/></svg>
+<p class="def">Momento em que a população ajuda a escolher onde parte do dinheiro público será aplicada no seu bairro.</p><div class="prog"><i></i></div><div class="foot"><button class="play" aria-label="Ouvir explicação">▶</button><span>Voz do navegador · texto do dicionário do Planeja+</span></div></article>
+<article class="card"><div class="brand"><span>Planeja<span style="color:var(--accent)">+</span></span><small>4/4</small></div><span class="lab">Dicionário do Planeja+</span><h3>Dados abertos</h3>
+<svg class="sv" viewBox="0 0 200 100" role="img" aria-label="Tela com tabela e pessoas baixando dados"><rect class="w" x="50" y="18" width="100" height="56" rx="6"/><path class="l" style="stroke:#1B3A3C" d="M58 36H142M58 50H142M58 62H142M90 28V68M120 28V68"/><circle class="a" cx="22" cy="64" r="8"/><rect class="a" x="13" y="72" width="18" height="16" rx="7"/><circle class="g" cx="178" cy="64" r="8"/><rect class="g" x="169" y="72" width="18" height="16" rx="7"/><path class="l" d="M22 40V54M17 49L22 54L27 49M178 40V54M173 49L178 54L183 49"/></svg>
+<p class="def">Informações públicas que qualquer pessoa pode acessar, usar e compartilhar livremente.</p><div class="prog"><i></i></div><div class="foot"><button class="play" aria-label="Ouvir explicação">▶</button><span>Voz do navegador · texto do dicionário do Planeja+</span></div></article>
+</div></div></section>
+
+<section id="agenda" class="band"><div class="wrap">
+<h2>Agenda da participação</h2>
+<p class="sub">Assembleias, audiências, conselhos e fóruns abertos à população. Depois de cada encontro, publicamos ata, vídeo e documentos.</p>
+<div class="chips" role="group" aria-label="Filtrar por tipo">
+<button aria-pressed="true" data-f="todos">Todos</button><button aria-pressed="false" data-f="pag">Reuniões (PAG)</button><button aria-pressed="false" data-f="pea">Formação (PEA)</button>
+</div>
+<div id="events">
+<div class="ev" data-t="pea"><div class="date">10<small>dez</small></div><div><span class="tag t-ass">PEA · Formação</span><h3>Formação dos participantes: grupo de estudo sobre orçamento público municipal</h3><p><b>Quinta-feira, 18h às 20h</b> · Ilhabela, local a confirmar</p><p style="margin-top:6px"><a href="#participe">Inscreva-se</a> · <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PEA%20-%20Forma%C3%A7%C3%A3o%20dos%20participantes%3A%20grupo%20de%20estudo%20sobre%20or%C3%A7amento%20p%C3%BAblico%20municipal&amp;dates=20261210T180000/20261210T200000&amp;ctz=America/Sao_Paulo&amp;location=Ilhabela%20-%20SP" target="_blank" rel="noopener">Adicionar à minha agenda</a></p></div></div>
+<div class="ev" data-t="pag"><div class="date">16<small>dez</small></div><div><span class="tag t-aud">PAG · Reunião</span><h3>Reunião municipal: análise de conjuntura de atuação na gestão pública</h3><p><b>Quarta-feira, 17h às 19h</b> · Núcleo Territorial, <a href="https://www.google.com/maps/search/Av.+Princesa+Isabel,+2922,+loja+4" target="_blank" rel="noopener">Av. Princesa Isabel, 2922, loja 4</a>, Barra Velha, Ilhabela</p><p style="margin-top:6px"><a href="#participe">Inscreva-se</a> · <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PAG%20-%20Reuni%C3%A3o%20municipal%3A%20an%C3%A1lise%20de%20conjuntura%20de%20atua%C3%A7%C3%A3o%20na%20gest%C3%A3o%20p%C3%BAblica&amp;dates=20261216T170000/20261216T190000&amp;ctz=America/Sao_Paulo&amp;location=Av.%20Princesa%20Isabel%2C%202922%2C%20loja%204%2C%20Barra%20Velha%2C%20Ilhabela%20-%20SP" target="_blank" rel="noopener">Adicionar à minha agenda</a></p></div></div>
+<div class="ev" data-t="pag"><div class="date">16<small>dez</small></div><div><span class="tag t-aud">PAG · Reunião</span><h3>Reunião para mapear e/ou monitorar a aplicação das rendas petrolíferas</h3><p><b>Quarta-feira, 19h às 20h</b> · Núcleo Territorial, <a href="https://www.google.com/maps/search/Av.+Princesa+Isabel,+2922,+loja+4" target="_blank" rel="noopener">Av. Princesa Isabel, 2922, loja 4</a>, Barra Velha, Ilhabela</p><p style="margin-top:6px"><a href="#participe">Inscreva-se</a> · <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PAG%20-%20Reuni%C3%A3o%20para%20mapear%20e/ou%20monitorar%20a%20aplica%C3%A7%C3%A3o%20das%20rendas%20petrol%C3%ADferas&amp;dates=20261216T190000/20261216T200000&amp;ctz=America/Sao_Paulo&amp;location=Av.%20Princesa%20Isabel%2C%202922%2C%20loja%204%2C%20Barra%20Velha%2C%20Ilhabela%20-%20SP" target="_blank" rel="noopener">Adicionar à minha agenda</a></p></div></div>
+</div>
+<p class="note">Horários de Brasília. Novos encontros serão publicados aqui conforme forem confirmados.</p>
+</div></section>
+
+<section id="orcamento" class="lo"><div class="wrap"><div class="grid two">
+<div>
+<h2>Para onde vai o dinheiro público</h2>
+<p class="sub">Três documentos definem o orçamento. Toque em cada um para entender.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-p="0">PPA</button><button role="tab" aria-selected="false" data-p="1">LDO</button><button role="tab" aria-selected="false" data-p="2">LOA</button>
+</div>
+<div class="tabpanel" id="panel" role="tabpanel"></div>
+<p class="btns" style="margin-top:18px"><a class="btn alt" href="#documentos">Ver documentos oficiais</a><a class="btn main" href="https://gpmodilhabela.citynex.com.br/GPMODILH/f?p=109:1:::::id_entidade:1" target="_blank" rel="noopener">Execução orçamentária em tempo real</a></p>
+<p class="note">O segundo botão abre o sistema oficial da Prefeitura de Ilhabela, sempre com os dados mais recentes.</p>
+</div>
+<div>
+<h3 style="margin-bottom:14px">LOA 2027 de Ilhabela em números</h3>
+<div class="lo-kpis">
+<div class="lo-card lo-k"><small>Despesa fixada em 2027</small><b id="lo-kt"></b><span>Total da LOA, todas as áreas</span></div>
+<div class="lo-card lo-k"><small>Financiada por rendas petrolíferas</small><b id="lo-kr"></b><span>Fonte de recurso 140 (royalties)</span></div>
+<div class="lo-card lo-k"><small>Dependência de rendas petrolíferas</small><b id="lo-kp"></b><span>Parcela da despesa que depende delas</span></div>
+</div>
+</div>
+</div>
+<h3 class="lo-h">Para onde vai o orçamento de Ilhabela e quanto depende das rendas petrolíferas?</h3>
+<p class="sub">Despesa fixada na LOA 2027, com foco em mobilidade e segurança, meio ambiente, educação e saúde. Selecione uma área para ver como a despesa se compõe.</p>
+<div class="lo-areas" id="lo-areas"></div>
+<div id="lo-det"></div>
+<h3 class="lo-h">Dependência de rendas petrolíferas por órgão</h3>
+<p class="sub">Parcela da despesa de cada órgão financiada por rendas petrolíferas (RP), em todos os órgãos da LOA.</p>
+<div class="lo-card" id="lo-org"></div>
+<p class="note lo-card"><b>Como ler.</b> Valores de despesa <b>fixada</b> (dotação inicial) na Lei Orçamentária Anual 2027 de Ilhabela, extraídos do Quadro de Detalhamento da Despesa e conferidos com os totais do documento (R$ 1.194.680.000,00). “RP” corresponde ao código de fonte 140, identificado como royalties de petróleo e gás natural; a LOA não descreve os códigos de fonte, então essa classificação deve ser validada com a prefeitura. A reserva de contingência é contada como despesa fixada. Reflete o planejamento, não a execução. Programa Planeja+ (PARMIS/Ibama).</p>
+</div></section>
+
+<section id="documentos" style="padding-top:0"><div class="wrap">
+<h2>Documentos oficiais do orçamento</h2>
+<p class="sub">Leis, projetos, atas das audiências e registros da participação popular na elaboração da LDO e da LOA, além do acompanhamento do Fundo Soberano de Royalties e das emendas dos vereadores, com link direto para o arquivo no portal da prefeitura.</p>
+<div class="flab">Documento</div>
+<div class="chipz" id="fk"><button aria-pressed="true" data-v="LDO">LDO (diretrizes do ano)</button><button aria-pressed="false" data-v="LOA">LOA (orçamento do ano)</button><button aria-pressed="false" data-v="FSR">Fundo Soberano de Royalties</button><button aria-pressed="false" data-v="EMD">Emendas do Município</button></div>
+<p class="note" id="kd" style="margin:0 0 4px"></p>
+<div class="flab">Ano</div>
+<div class="chipz" id="fy"></div>
+<div class="flab">Tipo de documento</div>
+<div class="chipz" id="ft"></div>
+<input id="q" type="search" placeholder="Buscar por palavra ou nome do vereador" aria-label="Buscar nos documentos" style="font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:420px;margin:6px 0 10px">
+<div id="docs" aria-live="polite"></div>
+<p class="note">Fonte: Prefeitura Municipal de Ilhabela, portal Contas Públicas (atualizado em 16/11/2026). Outras categorias disponíveis no portal: balancetes da receita e da despesa, PPA, relatórios da LRF, emendas da União e do Estado, dívida ativa e terceiro setor. <a href="https://www.ilhabela.sp.gov.br/portal/contas_publicas" target="_blank" rel="noopener">Ver todas as contas públicas</a> · <a href="https://www.ilhabela.sp.gov.br/portal/dados-abertos/contas-publicas/2026" target="_blank" rel="noopener">Dados abertos</a></p>
+</div></section>
+
+<section id="diario" style="padding-top:0"><div class="wrap">
+<h2>Diário Oficial</h2>
+<p class="sub">As atualizações dos gastos publicadas no Diário Oficial de Ilhabela. O quadro logo abaixo se atualiza sozinho com a última edição publicada. Os cards de destaque resumem a edição nº 1952, de 30 de novembro de 2026. O texto original está sempre a um clique.</p>
+<div class="dgl"><div><b>Licitação</b>Disputa pública para escolher quem vai vender ou prestar um serviço à prefeitura, buscando o melhor preço e a melhor qualidade.</div><div><b>Autorização de contratação</b>Documento em que a prefeitura confirma que pode contratar uma empresa ou comprar algo, explicando o motivo.</div><div><b>Extrato de contrato</b>Resumo do contrato já assinado: quem foi contratado, para quê, por quanto e por quanto tempo.</div></div>
+<div id="dof"></div>
+<div class="chipz" id="dft" style="margin-top:18px"><button aria-pressed="true" data-v="todos">Todos</button><button aria-pressed="false" data-v="lic">Licitações</button><button aria-pressed="false" data-v="aut">Autorizações de contratação</button><button aria-pressed="false" data-v="ext">Extratos de contrato</button></div>
+<div class="dgrid" id="dcards" aria-live="polite"></div>
+<p class="note">Fonte: Prefeitura Municipal de Ilhabela, <a href="https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698" target="_blank" rel="noopener">Diário Oficial</a>. Os resumos não substituem o documento oficial.</p>
+</div></section>
+
+<section id="ambiente" class="band"><div class="wrap">
+<h2>Meio ambiente</h2>
+<p class="sub">Publicações periódicas sobre resíduos, água, clima e áreas verdes, em linguagem simples.</p>
+<div class="grid three">
+<article class="post"><time>Boletim de novembro</time><h3>Como funciona a coleta seletiva no seu bairro</h3><p>O que é recolhido, quando e como cobrar melhorias.</p></article>
+<article class="post"><time>Infográfico</time><h3>Quanto do orçamento cuida do verde?</h3><p>Comparamos o que foi planejado e o que foi executado.</p></article>
+<article class="post"><time>Artigo</time><h3>Seca e enchente: o que o plano da cidade prevê</h3><p>Metas de drenagem e prevenção explicadas passo a passo.</p></article>
+</div>
+<div class="rima"><h3>Relatórios de impacto ambiental</h3>
+<p class="sub" style="margin:6px 0 16px">Estudo ambiental de um empreendimento em Ilhabela, publicado pela prefeitura em 26/02/2024. Comece pelo RIMA e consulte os capítulos e anexos para se aprofundar.</p>
+<a class="btn main" href="https://www.ilhabela.sp.gov.br/portal/download/arquivos/nBjxP/" target="_blank" rel="noopener">Baixar o RIMA</a>
+<div id="rg" style="margin-top:20px"></div>
+<p class="note">Fonte: Prefeitura Municipal de Ilhabela, página atualizada em 05/05/2026. <a href="https://www.ilhabela.sp.gov.br/relatorio-de-impacto-ambiental" target="_blank" rel="noopener">Ver página original</a></p></div>
+</div></section>
+
+<section id="educadores"><div class="wrap">
+<h2>Quem forma as lideranças</h2>
+<p class="sub">Conheça as educadoras e os educadores que conduzem as trilhas de formação.</p>
+<div class="grid three">
+<div class="edu"><div class="av" style="background:var(--accent)">AM</div><div><h3>Nome do educador</h3><p>Planejamento e orçamento público</p></div></div>
+<div class="edu"><div class="av" style="background:#42B4A2">JS</div><div><h3>Nome da educadora</h3><p>Educação ambiental e território</p></div></div>
+<div class="edu"><div class="av" style="background:#5AAE66">RL</div><div><h3>Nome do educador</h3><p>Oratória e mobilização juvenil</p></div></div>
+</div>
+</div></section>
+
+<section id="participe" class="band"><div class="wrap">
+<h2>Participe</h2>
+<p class="sub">Envie uma sugestão, tire uma dúvida ou inscreva-se em um encontro.</p>
+<div class="formbox">
+<label>Seu nome<input id="n" autocomplete="name"></label>
+<label>Assunto<select id="s"><option>Sugestão</option><option>Dúvida</option><option>Inscrição em encontro</option><option>Denúncia</option></select></label>
+<label>Mensagem<textarea id="m" rows="4"></textarea></label>
+<button type="button" id="send">Enviar mensagem</button>
+<p id="ok" role="status"></p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<strong>Planeja+</strong> · Programa macrorregional de apoio ao planejamento participativo de políticas públicas. Formação de jovens lideranças e participação popular, a partir de 2026.<br>
+Atualizado em 17/11/2026. Seus dados são tratados conforme a LGPD. <a href="#inicio">Voltar ao topo</a>
+</div></footer>
+
+<script>
+var chips=document.querySelectorAll('.chips button'),evs=document.querySelectorAll('.ev');
+chips.forEach(function(b){b.addEventListener('click',function(){
+chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+evs.forEach(function(e){e.hidden=b.dataset.f!=='todos'&&e.dataset.t!==b.dataset.f})})});
+var txt=[
+'<strong>Plano Plurianual.</strong> É o plano de 4 anos da cidade: define as grandes prioridades e metas do governo.',
+'<strong>Lei de Diretrizes Orçamentárias.</strong> Todo ano, escolhe quais metas do PPA entram primeiro e traça as regras do orçamento.',
+'<strong>Lei Orçamentária Anual.</strong> Mostra quanto será gasto em cada área no ano, como educação, saúde e meio ambiente.'];
+var tabs=document.querySelectorAll('.tabs button'),panel=document.getElementById('panel');
+function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j)});panel.innerHTML='<p style="margin:0">'+txt[i]+'</p>'}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)})});show(0);
+document.getElementById('send').addEventListener('click',function(){
+var o=document.getElementById('ok');
+o.textContent=document.getElementById('m').value.trim()?'Protótipo: o envio ainda não está conectado, mas é aqui que a mensagem chegará à equipe.':'Escreva uma mensagem antes de enviar.'});
+document.querySelectorAll('.card').forEach(function(c){
+var b=c.querySelector('.play'),p=c.querySelector('.prog'),s=window.speechSynthesis;
+function stop(){p.classList.remove('go');b.textContent='▶'}
+b.addEventListener('click',function(){
+if(!s){return}
+if(p.classList.contains('go')){s.cancel();stop();return}
+s.cancel();document.querySelectorAll('.prog').forEach(function(x){x.classList.remove('go')});document.querySelectorAll('.play').forEach(function(x){x.textContent='▶'});
+var t=c.querySelector('h3').textContent+'. '+c.querySelector('.def').textContent,u=new SpeechSynthesisUtterance(t);
+u.lang='pt-BR';u.onend=stop;u.onerror=stop;
+p.style.setProperty('--d',Math.max(4,t.length/14)+'s');void p.offsetWidth;p.classList.add('go');b.textContent='❚❚';s.speak(u)})});
+var B='https://www.ilhabela.sp.gov.br/portal/download/contas-publicas-1/',TY={imp:'Emenda impositiva',mod:'Emenda modificativa',ctrl:'Controle financeiro mensal',ext:'Extrato bancário',pc:'Prestação de contas',proj:'Projeto de lei',lei:'Lei ou decreto',part:'Participação popular',ata:'Atas',apr:'Apresentação'},
+D=[[2027,'proj','15/05/2026','Projeto de lei da LDO 2027 (completo)','CK-wwo'],[2027,'part','25/04/2026','Consulta pública: sugestões para a LDO 2027','CG-wwL'],[2027,'ata','25/04/2026','Atas das audiências públicas de elaboração da LDO 2027','nG-wwP'],[2027,'apr','25/04/2026','Apresentação técnica das audiências públicas','hC-wwj'],
+[2026,'lei','10/07/2025','Lei 1715/2025: LDO 2026 (completa)','KK-TTw'],[2026,'proj','15/05/2025','Projeto de lei da LDO 2026 (completo)','sd-Lj-'],[2026,'part','14/05/2025','Consulta pública: pesquisas nos conselhos (LDO 2026 e PPA 2026-2029)','CB-Ljo'],[2026,'ata','14/05/2025','Atas das audiências públicas de elaboração da LDO 2026','dK-Ljx'],[2026,'apr','05/05/2025','Apresentação das audiências do PPA 2026-2029 e da LDO 2026','nn-L-T'],
+[2025,'lei','04/07/2024','Lei 1.655/2024: LDO 2025 (completa)','nB-joz'],[2025,'proj','15/05/2024','Projeto de lei da LDO 2025 (completo)','KB--xo'],[2025,'part','12/05/2024','Participação popular na LDO 2025 (audiências, internet e outros)','hd-jz-'],[2025,'ata','12/05/2024','Atas das audiências públicas da LDO 2025','ds-jzo'],[2025,'apr','12/05/2024','Apresentação técnica das audiências da LDO 2025','hh-jzx'],
+[2024,'lei','19/07/2023','Lei 1.597/2023: LDO 2024 (completa)','Ghxz'],[2024,'proj','15/05/2023','Projeto de lei da LDO 2024 (completo)','sn-A'],[2024,'part','15/05/2023','Participação popular: sugestões pela consulta pública e nas audiências','Kn-x'],[2024,'ata','15/04/2023','Atas das audiências públicas de elaboração da LDO 2024','hn-z'],
+[2027,'proj','10/11/2026','Projeto de lei da LOA 2027 (texto e anexos)','qBo-Px','LOA'],[2027,'ata','10/11/2026','Atas das audiências públicas da LOA 2027','ndo-PA','LOA'],
+[2026,'proj','16/10/2025','Projeto de lei da LOA 2026 (texto e anexos)','qd-TPx','LOA'],[2026,'lei','01/01/2026','Lei 1.763/2025: LOA 2026 (completa com anexos)','sC-zAo','LOA'],[2026,'lei','01/01/2026','Lei 1.763/2025: LOA 2026 (somente texto)','CC-zA-','LOA'],[2026,'ata','01/01/2026','Atas das audiências públicas da LOA 2026','hd-zAT','LOA'],
+[2025,'proj','27/09/2024','Projeto de lei da LOA 2025 (texto e anexos)','RK-jTT','LOA'],[2025,'apr','12/09/2024','Apresentação técnica nas audiências da LOA 2025','qn-jTz','LOA'],[2025,'part','17/09/2024','Participação popular (audiências e internet) no projeto da LOA 2025','Rd-jTw','LOA'],[2025,'ata','17/09/2024','Atas das audiências públicas da LOA 2025','KG-jzA','LOA'],[2025,'lei','16/01/2025','Lei 1.684/2024: LOA 2025 (completa com anexos)','qs-PPo','LOA'],[2025,'lei','17/01/2025','Lei 1.684/2024: LOA 2025 (somente texto)','qB-PPw','LOA'],
+[2024,'proj','28/09/2023','Projeto de lei da LOA 2024 (completo)','qBxA','LOA'],[2024,'apr','15/09/2023','Apresentação da audiência pública no bairro Perequê','qqxx','LOA'],[2024,'part','27/12/2023','Participação popular: consulta eletrônica, audiências e redes sociais','qCz','LOA'],[2024,'ata','27/12/2023','Atas das audiências públicas da LOA 2024','hCw','LOA'],[2024,'lei','27/12/2023','Lei 1.635/2023: LOA 2024 (completa com anexos)','CCT','LOA'],
+[2023,'proj','30/09/2022','Projeto de lei da LOA 2023 (completo)','Cqoo','LOA'],[2023,'apr','21/09/2022','Apresentação técnica geral com investimentos (Perequê)','KKoj','LOA'],[2023,'lei','21/12/2022','Lei 1.570/2022: LOA 2023 (completa)','nno-','LOA'],
+[2026,'ctrl','04/11/2026','Controle financeiro até 31/10/2026','GBo-jP','FSR'],[2026,'ctrl','06/10/2026','Controle financeiro até 30/09/2026','Rdo-x-','FSR'],[2026,'ctrl','09/09/2026','Controle financeiro até 31/08/2026','dsoxPP','FSR'],[2026,'ctrl','11/08/2026','Controle financeiro até 31/07/2026','Khox-P','FSR'],[2026,'ctrl','16/07/2026','Controle financeiro até 30/06/2026','CBoAPw','FSR'],[2026,'ctrl','03/06/2026','Controle financeiro até 31/05/2026','dRoAxP','FSR'],[2026,'ctrl','07/05/2026','Controle financeiro até 30/04/2026','Gd-wTw','FSR'],[2026,'ctrl','07/04/2026','Controle financeiro até 31/03/2026','Rh-wjz','FSR'],[2026,'ctrl','03/03/2026','Controle financeiro até 27/02/2026','KK-w-x','FSR'],[2026,'ctrl','03/02/2026','Controle financeiro até 31/01/2026','Rn-w-A','FSR'],
+[2026,'ext','04/11/2026','Extrato de conta corrente e aplicação, 10/2026: Banco do Brasil (arquivo I)','sno-ow','FSR'],[2026,'ext','04/11/2026','Extrato de conta corrente e aplicação, 10/2026: Caixa (arquivo I)','nBo-jA','FSR'],
+[2026,'pc','14/04/2026','Prestação de contas do resgate efetuado em 2025','ndoALw','FSR'],[2026,'ata','17/04/2026','Ata da reunião dos conselhos CONFIRO e Administrativo (17/04/2026), com parecer técnico e carta da OAB','dB-wLw','FSR'],[2026,'ata','06/04/2026','Ata da reunião do CONFIRO (12/03/2026)','KC-wjo','FSR'],[2026,'apr','10/04/2026','Apresentação da audiência pública de 10/04/2026','Kq-wLP','FSR'],[2026,'lei','07/04/2026','Decreto 11.535/2025: altera membros do conselho CONFIRO','KK-wjw','FSR']],
+fk='LDO',fy='2027',ft='todos',qq='',dl=document.getElementById('docs'),YRS={LDO:[2027,2026,2025,2024],LOA:[2027,2026,2025,2024,2023],FSR:[2026],EMD:[2026]};
+function drawDocs(){var h='';D.forEach(function(d){if((d[5]||'LDO')===fk&&String(d[0])===fy&&(ft==='todos'||d[1]===ft)&&(!qq||nz(d[3]).indexOf(qq)>-1))h+='<div class="doc"><time>'+d[2]+'</time><p>'+d[3]+'<small>'+TY[d[1]]+'</small></p><a class="dl" href="'+B+d[4]+'/" target="_blank" rel="noopener" aria-label="Baixar: '+d[3]+'">Baixar</a></div>'});dl.innerHTML=h||'<p class="note">Nenhum documento com esse filtro.</p>'}
+[['fy',function(v){fy=v}],['ft',function(v){ft=v}]].forEach(function(g){var bs=document.querySelectorAll('#'+g[0]+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});g[1](b.dataset.v);drawDocs()})})});
+function mkYears(){var h='';YRS[fk].forEach(function(y){h+='<button aria-pressed="'+(String(y)===fy)+'" data-v="'+y+'">'+fk+' '+y+'</button>'});document.getElementById('fy').innerHTML=h}
+document.getElementById('fy').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fy=b.dataset.v;mkYears();drawDocs()});
+document.getElementById('fk').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fk=b.dataset.v;document.querySelectorAll('#fk button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});if(YRS[fk].indexOf(+fy)<0)fy=String(YRS[fk][0]);ft='todos';mkTypes();mkYears();drawDocs()});
+var TYK={LDO:['proj','lei','part','ata','apr'],LOA:['proj','lei','part','ata','apr'],FSR:['ctrl','ext','pc','ata','apr','lei'],EMD:['imp','mod']},KD={EMD:'Emendas ao orçamento apresentadas por vereadores, identificadas por número e autor. Use a busca para encontrar pelo nome.',LDO:'Escolhe as metas do PPA que entram primeiro no ano e traça as regras do orçamento.',LOA:'Mostra quanto será gasto em cada área ao longo do ano.',FSR:'Documentos de acompanhamento do fundo: controle financeiro mensal, extratos das contas, atas dos conselhos e prestações de contas de resgates.'};
+function mkTypes(){var h='<button aria-pressed="'+(ft==='todos')+'" data-v="todos">Todos</button>';TYK[fk].forEach(function(t){h+='<button aria-pressed="'+(ft===t)+'" data-v="'+t+'">'+TY[t]+'</button>'});document.getElementById('ft').innerHTML=h;document.getElementById('kd').textContent=KD[fk]}
+document.getElementById('ft').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ft=b.dataset.v;mkTypes();drawDocs()});
+function nz(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+var VR=['Vereador Anísio Antônio de Oliveira Filho','Vereador Alexander Augusto Jesus dos Santos','Vereador Ezequiel de Jesus Alves','Vereadora Núbia de Jesus Santos','Vereador Eduardo de Oliveira Santos','Vereador Manoel Anízio da Silva Junior','Vereador Edilson Cesar dos Santos','Vereadora Elionalva Rodrigues Oliveira','Vereador José Pereira da Silva','Vereador José Milton Xavier de Melo','Vereador Gabriel Augusto de Oliveira Souza Rocha','Vereadora Nanci Peres de Araújo Zanato'];
+'m066.0.sh-zzz m065.1.nK-zzT i064.0.nB-zzL i063.0.nB-zzP i062.0.nR-zzj i061.0.sR-zzo i060.0.Gh-zz- i059.2.nd-zzx i058.2.qK-zzA i057.3.Ks-zTw i056.3.Kn-zTz i055.3.nC-zTT i054.3.dn-zTL i053.3.GG-zTP i052.3.Rn-zTj i051.3.ss-zTo i050.3.sG-zT- i049.3.KR-zTx i048.4.CG-zTA i047.4.qR-zLw i046.4.KG-zLz i045.2.RK-zLT i043.2.sC-zLL i042.2.RR-zLP i041.5.Rd-zLj i040.5.dG-zLo i039.5.RB-zL- i038.5.KR-zLx i037.5.hR-zLA i036.5.nn-zPw i035.5.RG-zPz i034.5.Rq-zPT i033.5.sK-zPL i032.5.qK-zPP i031.4.dG-zPj i030.4.dR-zPo i029.6.RK-zP- i028.6.Rn-zPx i027.4.qs-zPA i026.7.CG-zjw i025.7.dq-zjz i024.8.Kq-zjT i023.8.CG-zjL i022.8.Ks-zjP i021.8.hR-zjj i020.7.dq-zjo i019.7.qG-zj- i018.7.qq-zjx i017.7.sK-zjA i016.7.hh-zow i015.9.Cq-zoz i014.9.hd-zoT i013.1.GC-zoL i012.1.nR-zoP i011.10.Kh-zoj i010.10.Gq-zoo i009.10.Cq-zo- i007.11.GC-zox i006.11.hh-zoA'.split(' ').forEach(function(s){var p=s.split('.'),m=p[0][0]==='m';D.push([2026,m?'mod':'imp','01/01/2026',(m?'Emenda modificativa':'Emenda impositiva')+' nº '+p[0].slice(1)+'/2025, '+VR[p[1]],p[2],'EMD'])});
+document.getElementById('q').addEventListener('input',function(e){qq=nz(e.target.value.trim());drawDocs()});
+mkTypes();mkYears();drawDocs();
+var RG=[['Capítulos do estudo',[['Pré-texto','KhjAw'],['Introdução','CRjAx'],['Caracterização do empreendedor','qBoww'],['Caracterização do empreendimento','Cdjxo'],['Análise de alternativas','hBjxj'],['Áreas de estudo','qGjAA'],['Avaliação de impactos ambientais (AIA)','sGjAT'],['Análise integrada','GhjA-'],['Medidas e programas','KRjAP'],['Cronograma terrestre','dnjAo'],['Conclusão','KBjAj'],['Plano de compensação ambiental','nnjAL'],['Prognóstico','nKjAz'],['Bibliografia','ssjxA'],['Glossário','nhjxx'],['Equipe técnica','ddjx-']]],
+['Anexos e mapas',[['Mapa: planta geral do empreendimento','ndjxL'],['Anexo 2-2','GCowP'],['Anexo 2-3-1','Gnowz'],['ART oficial','qKowL'],['ART da rota','nhowT'],['Certificado de regularidade','Rdowj']]],
+['Fichas de segurança de produtos (FISPQ)',[['Bentonita','GKjxT'],['Fluoresceína','dKjxz'],['Gás natural','qCjxw'],['Monoetilenoglicol','qGj-A'],['Nitrogênio (White Martins)','RCj-x'],['Conjunto de fichas e teste','Rsj--']]]],rh='';
+RG.forEach(function(g,i){rh+='<details'+(i?'':' open')+'><summary>'+g[0]+' ('+g[1].length+')</summary>';g[1].forEach(function(f){rh+='<a href="https://www.ilhabela.sp.gov.br/portal/download/arquivos/'+f[1]+'/" target="_blank" rel="noopener">'+f[0]+'</a>'});rh+='</details>'});document.getElementById('rg').innerHTML=rh;
+(function(){var t=document.querySelector('.tiles'),P=['#42B4A2','#5AAE66','#5AAE66','#5AAE66','#42B4A2','#5AAE66','#5AAE66','#5AAE66','#84BA48','#84BA48','#5AAE66','#5AAE66','#5AAE66','#84BA48','#84BA48','#84BA48','#84BA48','#84BA48','#84BA48','#84BA48'],n=0;for(var r=0;r<6;r++)for(var c=0;c<6;c++){if(r==2||r==3||c==2||c==3){var i=document.createElement('i');i.style.gridRow=r+1;i.style.gridColumn=c+1;i.style.background=P[n];i.style.animationDelay=(n++*30)+'ms';t.appendChild(i)}}})();
+(function(){
+var LD={"t":1194680000,"r":447729715,"a":[{"k":"Mobilidade e Segurança","t":75000000,"r":51297850,"g":[{"n":"Outras Despesas Correntes","t":48898000,"r":47296850},{"n":"Pessoal e Encargos Sociais","t":25202000,"r":3101000},{"n":"Investimentos","t":900000,"r":900000}],"p":[{"n":"Transporte Público Viário e Aquaviário","t":35152350,"r":35152350},{"n":"Gestão Institucional - Mobilidade","t":28396000,"r":6295000},{"n":"Defesa Civil e Segurança Publica","t":9250650,"r":9250500},{"n":"Trânsito","t":1600000,"r":0},{"n":"Planejamento Habitacional","t":601000,"r":600000}]},{"k":"Meio Ambiente","t":45902135,"r":8632602,"g":[{"n":"Outras Despesas Correntes","t":30098810,"r":6355517},{"n":"Investimentos","t":8844853,"r":905000},{"n":"Pessoal e Encargos Sociais","t":6958472,"r":1372085}],"p":[{"n":"Saneamento - Resíduos Sólidos","t":19485595,"r":3139717},{"n":"Fundo Municipal do Meio Ambiente","t":9703156,"r":0},{"n":"Gestão Administrativa - Meio Ambiente","t":7649372,"r":2011885},{"n":"Preservação e Controle da Biodiversidade","t":7315897,"r":3481000},{"n":"Saneamento - Água, Esgoto e Manejo de Águas Pluviais","t":1748115,"r":0}]},{"k":"Educação","t":260530000,"r":14651000,"g":[{"n":"Pessoal e Encargos Sociais","t":156274910,"r":1625000},{"n":"Outras Despesas Correntes","t":99925090,"r":11696000},{"n":"Investimentos","t":4330000,"r":1330000}],"p":[{"n":"Educação Melhor para Você","t":260530000,"r":14651000}]},{"k":"Saúde","t":206005953,"r":103729574,"g":[{"n":"Outras Despesas Correntes","t":178488340,"r":97779861},{"n":"Pessoal e Encargos Sociais","t":22996913,"r":1429313},{"n":"Investimentos","t":4520700,"r":4520400}],"p":[{"n":"Bem Estar Ilhabela: Saúde para Todos","t":206005953,"r":103729574}]}],"o":[{"n":"Serviços Urbanos","t":80795000,"r":65632514},{"n":"Governo","t":27810000,"r":21556000},{"n":"Administração","t":46000000,"r":34455000},{"n":"Gabinete do Prefeito","t":13550900,"r":10043900},{"n":"Cultura","t":23000000,"r":16842848},{"n":"Desenvolvimento Econômico e Turismo","t":23000000,"r":16185000},{"n":"Mobilidade e Segurança","t":75000000,"r":51297850},{"n":"Fundo Municipal de Assistência Social","t":27000000,"r":18173704},{"n":"Comunidades Tradicionais, Pesca e Agricultura","t":4960000,"r":2669000},{"n":"Fundo Municipal de Saúde","t":206005953,"r":103729574},{"n":"Habitação e Gestão Territorial","t":8801000,"r":4024000},{"n":"Obras e Planejamento Urbano","t":85984636,"r":39141000},{"n":"Esporte e Lazer","t":15635000,"r":6725000},{"n":"Gestão Financeira","t":127382076,"r":32259623},{"n":"Assuntos Jurídicos","t":7000000,"r":1711100},{"n":"Meio Ambiente","t":45902135,"r":8632602},{"n":"Educação","t":260530000,"r":14651000},{"n":"Câmara Municipal","t":14000000,"r":0},{"n":"Previdência","t":95823300,"r":0},{"n":"Fundação Arte e Cultura (Fundaci)","t":6500000,"r":0}]};
+function g(i){return document.getElementById(i)}
+function nf(v,d){d=d===undefined?1:d;return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function M(v){return v>=1e9?"R$ "+nf(v/1e9,2)+" bi":v>=1e6?"R$ "+nf(v/1e6)+" mi":"R$ "+nf(v/1e3,0)+" mil"}
+function P(r,t){return t?nf(100*r/t)+"%":"0,0%"}
+function bar(r,t){return '<div class="lo-bar" role="img" aria-label="'+P(r,t)+' de rendas petrolíferas"><i style="width:'+(t?100*r/t:0)+'%"></i></div>'}
+function rows(L){return L.map(function(x){return '<div class="lo-row"><div>'+x.n+'</div>'+bar(x.r,x.t)+'<div class="x">'+M(x.t)+' · '+P(x.r,x.t)+' RP</div></div>'}).join("")}
+g("lo-kt").textContent=M(LD.t);g("lo-kr").textContent=M(LD.r);g("lo-kp").textContent=P(LD.r,LD.t);
+var sel=0;
+function render(){
+ g("lo-areas").innerHTML=LD.a.map(function(a,i){return '<button class="lo-area" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><h4>'+a.k+'</h4><div class="v">'+M(a.t)+'</div>'+bar(a.r,a.t)+'<div class="m">'+P(a.r,a.t)+' de RP · '+P(a.t,LD.t)+' do orçamento</div></button>'}).join("");
+ var a=LD.a[sel],top=a.p[0],gr=a.g[0];
+ g("lo-det").innerHTML='<div class="lo-ins"><b>'+a.k+':</b> '+P(a.t,LD.t)+' da despesa fixada ('+M(a.t)+'), dos quais '+M(a.r)+' ('+P(a.r,a.t)+') dependem de rendas petrolíferas. O maior programa é <b>'+top.n+'</b> ('+M(top.t)+') e o principal grupo de despesa é <b>'+gr.n.toLowerCase()+'</b> ('+P(gr.t,a.t)+' da área).</div>'
+ +'<div class="lo-lg"><span><s style="background:var(--rp)"></s>Financiado por RP</span><span><s style="background:var(--oth)"></s>Outras fontes</span></div>'
+ +'<div class="lo-two"><div class="lo-card"><h3>Por grupo de despesa</h3><p class="sub" style="margin:0 0 8px">Pessoal, custeio e investimentos.</p>'+rows(a.g)+'</div><div class="lo-card"><h3>Programas da área</h3><p class="sub" style="margin:0 0 8px">Do maior para o menor.</p>'+rows(a.p)+'</div></div>';
+}
+g("lo-areas").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=+b.dataset.i;render()});
+render();
+g("lo-org").innerHTML=LD.o.map(function(x){return '<div class="lo-row"><div>'+x.n+'</div>'+bar(x.r,x.t)+'<div class="x">'+P(x.r,x.t)+' de '+M(x.t)+'</div></div>'}).join("");
+})();
+(function(){var box=document.getElementById('dof');
+var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var BASE={n:1952,data:'2026-11-30 00:00:00',pg:4,url:'https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698'};
+function dt(s){var p=s.slice(0,10).split('-');return +p[2]+' de '+MES[+p[1]-1]+' de '+p[0]}
+function draw(L,quando){var e=L[0],ant=L.slice(1,7);
+var txt=e.n===1952?'5 avisos e resultados de licitação, 4 autorizações de contratação e 11 extratos de contrato, nos cards abaixo.':'Esta edição ainda não foi resumida em cards. Os destaques abaixo são da edição nº 1952. Leia o original pelo botão.';
+box.innerHTML='<article class="dof"><span class="tag t-con">Última edição</span><h3>Edição nº '+e.n+'</h3><p class="meta">Publicada em '+dt(e.data)+(e.pg?' · '+e.pg+' página'+(e.pg>1?'s':''):'')+'</p><div class="res"><b>O que há nesta edição</b><p>'+txt+'</p></div><a class="btn alt" href="'+e.url+'" target="_blank" rel="noopener">Ler o Diário Oficial (PDF)</a>'+(ant.length?'<div class="res"><b>Edições anteriores</b><ul>'+ant.map(function(a){return '<li><a href="'+a.url+'" target="_blank" rel="noopener">Edição nº '+a.n+', '+dt(a.data)+'</a></li>'}).join('')+'</ul></div>':'')+(quando?'<p class="meta">Lista atualizada automaticamente em '+new Date(quando).toLocaleString('pt-BR')+'.</p>':'')+'</article>'}
+draw([BASE]);
+fetch('diario.json?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.edicoes&&j.edicoes.length)draw(j.edicoes,j.atualizado_em)}).catch(function(){})})();
+(function(){
+var DC=[{"t": "lic", "n": "Pregão eletrônico 074-B/2026", "titulo": "Materiais paradidáticos com inteligência artificial", "obj": "Registro de preços para contratar empresa de soluções educacionais inovadoras, com uso de inteligência artificial, para aquisição de materiais paradidáticos.", "val": "", "quem": "", "prazo": "Propostas até 14/12/2026, às 9h", "simples": "A prefeitura abriu uma disputa on-line para escolher a empresa. “Registro de preços” significa deixar os preços combinados para compras que podem acontecer depois. O edital (regras da disputa) foi corrigido; é o Edital Retificado nº 096/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "lic", "n": "Pregão eletrônico 101-A/2026", "titulo": "Compra de motores de popa", "obj": "Aquisição de motores de popa.", "val": "", "quem": "", "prazo": "Propostas até 10/12/2026, às 9h", "simples": "Disputa on-line para comprar motores de popa, aqueles usados em barcos. O edital foi corrigido; é o Edital Retificado nº 131/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "lic", "n": "Credenciamento 12-B/2026", "titulo": "Boxes do Píer dos Pescadores (Saco do Indaiá)", "obj": "Credenciamento para permissão de uso e exploração comercial, mediante pagamento, dos boxes do Entreposto Pesqueiro do Saco do Indaiá (Píer dos Pescadores).", "val": "", "quem": "", "prazo": "Entrega de propostas a partir de 01/12/2026", "simples": "A prefeitura abriu inscrição para interessados em explorar comercialmente os boxes e pagar pelo uso. Os requisitos estão no edital completo (Edital Retificado nº 117/2026), no site da prefeitura.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "lic", "n": "Pregão eletrônico 104/2026", "titulo": "Monitor de bioimpedância e máquinas de sedação com óxido nitroso", "obj": "Registro de preço para aquisição de Monitor de Bioimpedância (BCM) e máquinas de Sistema de Sedação de Óxido Nitroso (N2O).", "val": "", "quem": "", "prazo": "Propostas até 11/12/2026, às 9h", "simples": "Disputa on-line para comprar equipamentos de saúde: um monitor de composição corporal (bioimpedância) e máquinas de sedação com óxido nitroso. Edital nº 136/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "lic", "n": "Pregão 080/2026 · Resultado", "titulo": "Equipamentos de fisioterapia: resultado da licitação", "obj": "Registro de preços para aquisição de materiais e equipamentos para aprimorar os serviços de fisioterapia da rede municipal de saúde.", "val": "R$ 177.695,16 no total (soma dos valores por empresa)", "quem": "Júlio Cesar Gasparini Junior ME (item 10): R$ 22.864,00<br>Promedi Distribuidora de Produtos Hospitalares Ltda (itens 11, 12, 13 e 15): R$ 38.450,00<br>Rodrigo Torres Fonseca (itens 06, 07 e 14): R$ 24.300,00<br>JP-TAMC Comercial Ltda (item 02): R$ 12.307,00<br>Valemed Comércio de Produtos para Saúde Ltda (itens 03, 04 e 05): R$ 28.600,00<br>Brava Sul Comércio de Equipamentos de Escritório Ltda (item 08): R$ 23.980,00<br>G N Eng e Eventos Ltda (itens 01 e 09): R$ 27.194,16", "prazo": "", "simples": "A disputa terminou. O prefeito confirmou (homologou) o resultado, e cada empresa foi escolhida para os itens indicados acima. Decisão assinada em 27/11/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "aut", "n": "Adesão à Ata 392/2025", "titulo": "Decoração sazonal: adesão a preços de outra prefeitura", "obj": "Locação, montagem e desmontagem de decoração sazonal, com fornecimento de materiais, equipamentos e mão de obra.", "val": "R$ 920.634,73", "quem": "Nova Brasil Serviços e Locações Ltda (CNPJ 09.239.327/0001-95)", "prazo": "", "simples": "Em vez de abrir uma nova licitação, a prefeitura aderiu a uma ata de preços da Prefeitura de Pindamonhangaba (Pregão 136/2025). Ou seja, passou a usar a empresa e os preços já definidos naquela licitação, como permite o art. 86 da Lei 14.133/2021.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "aut", "n": "Inexigibilidade", "titulo": "10º VIBE: Volta Ilhabela de Canoa 90K", "obj": "Contratação do evento esportivo 10º VIBE – Volta Ilhabela de Canoa 90K, na Praia do Engenho.", "val": "R$ 300.000,00", "quem": "NP Associação Paddle Club (CNPJ 32.902.630/0001-48)", "prazo": "Evento em 05/12/2026", "simples": "A contratação foi feita sem licitação, por “inexigibilidade”. O ato cita o art. 74, inciso I, da Lei 14.133/2021, que trata de casos em que só um fornecedor pode oferecer o que se precisa.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "aut", "n": "Inexigibilidade 10/2026 · Ilhabela Prev", "titulo": "Previdência: sistema de compensação previdenciária (COMPREV)", "obj": "Contratação da DATAPREV para disponibilizar, como serviço pela internet (SaaS), o Sistema de Compensação Previdenciária (COMPREV).", "val": "Valor não informado no ato", "quem": "Empresa de Tecnologia e Informações da Previdência S.A. – DATAPREV (CNPJ 64.037.401/0001-07)", "prazo": "", "simples": "Contratação direta, sem licitação, feita pelo instituto de previdência dos servidores (Ilhabela Prev), com base no art. 74, inciso I, da Lei 14.133/2021 (fornecedor único). O COMPREV é o sistema usado para a compensação entre regimes de previdência. Código no PNCP: 07984395000153-1-000033/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "aut", "n": "Dispensa 23/2026 · Ilhabela Prev", "titulo": "Previdência: reparo da rede de esgoto", "obj": "Manutenção, recuperação e adequação da rede de esgotamento sanitário que atende a sala de perícias e reuniões do prédio anexo e os banheiros do prédio principal do Ilhabela Prev.", "val": "Valor não informado no aviso", "quem": "OHEL Engenharia & Arquitetura Ltda (CNPJ 65.947.685/0001-23)", "prazo": "", "simples": "Foi homologada uma dispensa de licitação, que é quando a lei permite contratar diretamente, sem disputa. O processo está publicado no PNCP.", "u": "https://pncp.gov.br/app/editais/07984395000153/2026/34"}, {"t": "ext", "n": "Contrato 161/2026", "titulo": "Compra de 6 scanners profissionais", "obj": "Aquisição de 6 scanners profissionais de documentos híbridos (ADF + Flatbed).", "val": "R$ 31.399,98", "quem": "Macrosolution Comércio Importação e Serviços Ltda", "prazo": "Contrato de 26/11/2026", "simples": "Contrato assinado após a dispensa de licitação nº 102-B/2026, quando a lei permite comprar sem disputa.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Contrato 162/2026", "titulo": "Operação do centro de triagem “Nega Malu”", "obj": "Serviço para operacionalizar o centro de triagem “Nega Malu”.", "val": "R$ 780.000,00", "quem": "Compell Soluções Ambientais Ltda", "prazo": "Contrato de 26/11/2026", "simples": "Contrato assinado após o Pregão eletrônico nº 87/2026, uma disputa on-line de preços.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Aditamento 001 ao Contrato 141/2026", "titulo": "Pista de skate do Campo do Galera: valor aumenta", "obj": "Contratação de empresa de engenharia para reformar a pista de skate do Complexo Esportivo Campo do Galera.", "val": "Acréscimo de R$ 2.250,00 (3,5642%). Novo valor total: R$ 65.378,09", "quem": "U. O. Pinna – ME", "prazo": "Aditamento de 23/11/2026", "simples": "Um aditamento é uma alteração em um contrato já assinado. Aqui, o valor do contrato foi aumentado.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Aditamento 001 ao Contrato 257/2024", "titulo": "Normas técnicas da ABNT: contrato renovado", "obj": "Contratação de empresa para assinatura de normativas da ABNT – Associação Brasileira de Normas Técnicas.", "val": "", "quem": "Associação Brasileira de Normas Técnicas (ABNT)", "prazo": "Renovado por 24 meses, de 01/01/2027 a 01/01/2029", "simples": "O contrato foi renovado por mais dois anos. Aditamento de 27/11/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Aditamento 001 à Ata 390/2025", "titulo": "Materiais esportivos: ata de preços renovada", "obj": "Registro de preços para futura e eventual aquisição de materiais esportivos.", "val": "", "quem": "Comercial Gagi Ltda", "prazo": "Renovada por 12 meses, de 08/12/2026 a 08/12/2027", "simples": "Uma ata de registro de preços deixa os preços combinados para compras que podem ocorrer no futuro, se houver necessidade. O prazo foi prorrogado por mais um ano. Aditamento de 24/11/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Paralisação do Contrato 328/2022", "titulo": "Ampliação de escola: obra paralisada", "obj": "Contratação de empresa, com material e mão de obra, para ampliar a escola da Rua Antônio Carlos Aires da Fé.", "val": "", "quem": "Pilartec Serviços e Empreendimentos Ltda. – EPP", "prazo": "Prazo suspenso desde 06/03/2026, por tempo indeterminado. Restam 30 dias de execução", "simples": "Segundo o documento, a prefeitura paralisou os serviços por “problemas internos de expediente” (Memorando SMOPU nº 1439/2026). Termo de 19/11/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Dispensa 22/2026 · Ilhabela Prev", "titulo": "Previdência: acesso a dados de registro civil e óbitos", "obj": "Serviços de tecnologia da informação, com acesso por API aos dados de relações civis/estado civil e óbitos do Sistema Nacional de Informações de Registro Civil (SIRC).", "val": "Valor não informado no extrato", "quem": "Empresa de Tecnologia e Informações da Previdência S.A. – DATAPREV (CNPJ 42.422.253/0001-01)", "prazo": "", "simples": "API é uma conexão que permite a um sistema consultar dados de outro automaticamente. Contrato do instituto de previdência dos servidores, após dispensa de licitação.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Contrato 005/2026 · Câmara", "titulo": "Câmara: equipamentos de informática (1)", "obj": "Aquisição de equipamentos de informática para a Câmara Municipal de Ilhabela.", "val": "R$ 333.450,00", "quem": "A3 Infotech Comércio e Prestação de Serviços e Informática Ltda (CNPJ 31.385.684/0001-10)", "prazo": "Assinado em 03/11/2026", "simples": "Contrato do Poder Legislativo (Câmara), resultado do Pregão eletrônico nº 01/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Contrato 006/2026 · Câmara", "titulo": "Câmara: equipamentos de informática (2)", "obj": "Aquisição de equipamentos de informática para a Câmara Municipal de Ilhabela.", "val": "R$ 33.459,00", "quem": "R M Dornelles Comércio e Tecnologia (CNPJ 15.674.842/0001-04)", "prazo": "Assinado em 03/11/2026", "simples": "Contrato do Poder Legislativo (Câmara), resultado do Pregão eletrônico nº 01/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Contrato 007/2026 · Câmara", "titulo": "Câmara: equipamentos de informática (3)", "obj": "Aquisição de equipamentos de informática para a Câmara Municipal de Ilhabela.", "val": "R$ 12.123,00", "quem": "SNH Soluções Ltda EPP", "prazo": "Assinado em 03/11/2026", "simples": "Contrato do Poder Legislativo (Câmara), resultado do Pregão eletrônico nº 01/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}, {"t": "ext", "n": "Contrato 008/2026 · Câmara", "titulo": "Câmara: equipamentos de informática (4)", "obj": "Aquisição de equipamentos de informática para a Câmara Municipal de Ilhabela.", "val": "R$ 38.340,00", "quem": "A2 Infotech Comércio e Prestação de Serviços e Informática Ltda (CNPJ 41.571.174/0001-91)", "prazo": "Assinado em 19/11/2026", "simples": "Contrato do Poder Legislativo (Câmara), resultado do Pregão eletrônico nº 02/2026.", "u": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698"}],TN={lic:'Licitação',aut:'Autorização de contratação',ext:'Extrato de contrato'},TC={lic:'t-ass',aut:'t-aud',ext:'t-con'},f='todos',box=document.getElementById('dcards');
+function row(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
+function draw(){var h=DC.filter(function(c){return f==='todos'||c.t===f}).map(function(c){return '<article class="dcard dc-'+c.t+'"><span class="tag '+TC[c.t]+'">'+TN[c.t]+(c.n?' · '+c.n:'')+'</span><h3>'+c.titulo+'</h3><dl>'+row('O que é',c.obj)+row('Quanto custa',c.val)+row('Quem fornece',c.quem)+row('Prazo',c.prazo)+'</dl>'+(c.simples?'<p class="dsimple"><b>Para entender:</b> '+c.simples+'</p>':'')+'<a class="dl" href="'+(c.u||'https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3698')+'" target="_blank" rel="noopener">Ver no Diário Oficial</a></article>'}).join('');box.innerHTML=h||'<p class="note">Os cards desta categoria serão publicados em breve.</p>'}
+document.getElementById('dft').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()});
+draw()})();
+</script>
+</body>
+</html>
