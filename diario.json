@@ -2,6 +2,14 @@
  "fonte": "https://www.ilhabela.sp.gov.br/portal/dados-abertos/diario-oficial/2026",
  "edicoes": [
   {
+   "n": 1965,
+   "data": "2026-12-17 18:02:00",
+   "extra": null,
+   "pg": 67,
+   "tam": "18,62 MB",
+   "url": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3712"
+  },
+  {
    "n": 1964,
    "data": "2026-12-16 17:39:00",
    "extra": null,
@@ -112,15 +120,7 @@
    "pg": 11,
    "tam": "936,55 KB",
    "url": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3697"
-  },
-  {
-   "n": 1950,
-   "data": "2026-11-26 17:51:00",
-   "extra": null,
-   "pg": 4,
-   "tam": "1,25 MB",
-   "url": "https://www.ilhabela.sp.gov.br/portal/diario-oficial/ver/3696"
   }
  ],
- "atualizado_em": "2026-12-16T21:33:11+00:00"
+ "atualizado_em": "2026-12-17T21:32:35+00:00"
 }
